@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATT R. GUERRA | Fine Art & Mental Health Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'void': '#050505',
+                        'ash': '#1a1a1a',
+                        'off-white': '#e0e0e0',
+                        'alert': '#ff3333'
+                    },
+                    fontFamily: {
+                        'display': ['Cinzel', 'serif'],
+                        'mono': ['Courier Prime', 'monospace'],
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.07%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            cursor: none; /* Custom cursor */
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body:hover .cursor-outline.hovered {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: transparent;
+            backdrop-filter: invert(1);
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .hover-glitch:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #ff3333;
+        }
+
+        /* Reveal Image on Hover */
+        .project-link {
+            position: relative;
+            z-index: 10;
+        }
+        .reveal-img {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition: opacity 0.3s ease, transform 0.4s ease;
+            width: 400px;
+            height: 500px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            mix-blend-mode: exclusion;
+        }
+        .project-link:hover ~ .reveal-img {
+            opacity: 0.6;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Smooth Scroll styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .blend-screen {
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+<body class="font-mono overflow-x-hidden">
+
+    <!-- Noise Overlay -->
+    <div class="fixed inset-0 bg-noise pointer-events-none z-50 mix-blend-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 p-6 md:p-12 flex justify-between items-start mix-blend-difference text-white">
+        <a href="#" class="font-display font-bold text-xl tracking-widest hover:text-alert transition-colors duration-300">MRG.</a>
+        <div class="flex flex-col items-end space-y-1 text-xs md:text-sm tracking-widest">
+            <a href="#work" class="hover:text-alert hover:underline decoration-alert underline-offset-4 transition-all">WORK</a>
+            <a href="#bio" class="hover:text-alert hover:underline decoration-alert underline-offset-4 transition-all">BIO</a>
+            <a href="#cv" class="hover:text-alert hover:underline decoration-alert underline-offset-4 transition-all">C.V.</a>
+            <a href="#contact" class="hover:text-alert hover:underline decoration-alert underline-offset-4 transition-all">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col justify-center items-center px-4 overflow-hidden border-b border-ash">
+        <div class="absolute top-0 w-px h-full bg-white/5 left-1/4"></div>
+        <div class="absolute top-0 w-px h-full bg-white/5 right-1/4"></div>
+        
+        <div class="z-10 text-center max-w-6xl w-full">
+            <h2 class="text-xs md:text-sm text-gray-500 tracking-[0.5em] mb-4 typewriter-text">EST. 2020 // VISCERAL. RAW. HONEST.</h2>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-display font-black text-white leading-[0.85] tracking-tighter mix-blend-difference mb-8">
+                MATT R.<br>
+                <span class="text-transparent stroke-text" style="-webkit-text-stroke: 1px rgba(255,255,255,0.8);">GUERRA</span>
+            </h1>
+            <div class="w-full h-px bg-white/20 my-8 max-w-xs mx-auto"></div>
+            <p class="text-sm md:text-base text-gray-400 font-mono tracking-wide max-w-xl mx-auto">
+                Fine Art & Mental Health Photography<br>
+                <span class="text-xs text-gray-600 mt-2 block">Houston, Texas</span>
+            </p>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-12 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] tracking-widest writing-vertical">SCROLL</span>
+            <div class="h-12 w-px bg-white"></div>
+        </div>
+    </header>
+
+    <!-- Work List Section (The "Pop" Element) -->
+    <section id="work" class="py-32 px-4 md:px-12 relative z-10 bg-void border-b border-ash">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <span class="text-xs text-alert border border-alert px-2 py-1 rounded-full tracking-widest">INDEX OF WORKS</span>
+                <h2 class="mt-4 text-4xl font-display text-white">SELECTED SERIES</h2>
+            </div>
+
+            <div class="space-y-0" id="project-list">
+                <!-- Project 1 -->
+                <div class="project-item group border-t border-white/10 py-12 relative transition-colors duration-500 hover:bg-white/5">
+                    <a href="#" class="project-link flex flex-col md:flex-row justify-between items-baseline w-full relative z-20">
+                        <span class="text-5xl md:text-7xl font-display font-bold text-gray-500 group-hover:text-white group-hover:pl-4 transition-all duration-300">MY GRITTY, <br class="md:hidden">DARK NIGHTMARE</span>
+                        <span class="font-mono text-xs text-gray-500 mt-2 md:mt-0">[2023]</span>
+                    </a>
+                    <!-- Preview Image (JS will position this) -->
+                    <img src="https://images.unsplash.com/photo-1516575334481-f85287c2c81d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="reveal-img hidden md:block" alt="Project Preview">
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item group border-t border-white/10 py-12 relative transition-colors duration-500 hover:bg-white/5">
+                    <a href="#" class="project-link flex flex-col md:flex-row justify-between items-baseline w-full relative z-20">
+                        <span class="text-5xl md:text-7xl font-display font-bold text-gray-500 group-hover:text-white group-hover:pl-4 transition-all duration-300">SELF ANNIHILATION</span>
+                        <span class="font-mono text-xs text-gray-500 mt-2 md:mt-0">[2022]</span>
+                    </a>
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="reveal-img hidden md:block" alt="Project Preview">
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-item group border-t border-white/10 py-12 relative transition-colors duration-500 hover:bg-white/5">
+                    <a href="#" class="project-link flex flex-col md:flex-row justify-between items-baseline w-full relative z-20">
+                        <span class="text-5xl md:text-7xl font-display font-bold text-gray-500 group-hover:text-white group-hover:pl-4 transition-all duration-300">PEOPLE WHO<br class="md:hidden"> SAVED MY LIFE</span>
+                        <span class="font-mono text-xs text-gray-500 mt-2 md:mt-0">[2021]</span>
+                    </a>
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="reveal-img hidden md:block" alt="Project Preview">
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-item group border-t border-white/10 py-12 relative transition-colors duration-500 hover:bg-white/5">
+                    <a href="#" class="project-link flex flex-col md:flex-row justify-between items-baseline w-full relative z-20">
+                        <span class="text-5xl md:text-7xl font-display font-bold text-gray-500 group-hover:text-white group-hover:pl-4 transition-all duration-300">EXPOSURE</span>
+                        <span class="font-mono text-xs text-gray-500 mt-2 md:mt-0">[2021]</span>
+                    </a>
+                    <img src="https://images.unsplash.com/photo-1504333638930-c8787321eee0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="reveal-img hidden md:block" alt="Project Preview">
+                </div>
+                
+                 <!-- Project 5 -->
+                 <div class="project-item group border-t border-b border-white/10 py-12 relative transition-colors duration-500 hover:bg-white/5">
+                    <a href="#" class="project-link flex flex-col md:flex-row justify-between items-baseline w-full relative z-20">
+                        <span class="text-5xl md:text-7xl font-display font-bold text-gray-500 group-hover:text-white group-hover:pl-4 transition-all duration-300">MIXED MEDIA</span>
+                        <span class="font-mono text-xs text-gray-500 mt-2 md:mt-0">[2020]</span>
+                    </a>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="reveal-img hidden md:block" alt="Project Preview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Gallery / Highlight (Visual Break) -->
+    <section class="py-20 bg-[#0a0a0a] overflow-hidden">
+        <div class="flex whitespace-nowrap overflow-hidden" id="marquee">
+             <div class="animate-marquee inline-block">
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">VISUAL STORYTELLER</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">MENTAL HEALTH</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">FINE ART</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">HOUSTON</span>
+             </div>
+             <div class="animate-marquee inline-block absolute top-20 left-0">
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">VISUAL STORYTELLER</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">MENTAL HEALTH</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">FINE ART</span>
+                <span class="text-[10vw] font-display font-black text-white/5 mx-8">HOUSTON</span>
+             </div>
+        </div>
+        
+        <!-- Quick Visual Grid -->
+        <div class="max-w-7xl mx-auto px-4 mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+             <div class="aspect-[4/5] overflow-hidden group">
+                 <img src="https://images.unsplash.com/photo-1590845947698-8924d7409b56?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-out" alt="Art">
+             </div>
+             <div class="aspect-[4/5] overflow-hidden group lg:mt-12">
+                 <img src="https://images.unsplash.com/photo-1605218427306-02202067f56d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-out" alt="Art">
+             </div>
+             <div class="aspect-[4/5] overflow-hidden group lg:mt-24">
+                 <img src="https://images.unsplash.com/photo-1494894194458-0174142560c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-out" alt="Art">
+             </div>
+        </div>
+    </section>
+
+    <!-- Bio & CV Section -->
+    <section id="bio" class="py-32 px-4 md:px-12 max-w-7xl mx-auto border-b border-ash grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-4">
+            <h3 class="text-3xl font-display text-white mb-6">ARTIST BIO</h3>
+            <img src="https://images.unsplash.com/photo-1549488497-234208a38a71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full aspect-[3/4] object-cover grayscale contrast-125 mb-4" alt="Portrait">
+        </div>
+        <div class="md:col-span-8 font-mono text-sm leading-relaxed text-gray-400">
+            <p class="mb-6 uppercase tracking-widest text-white border-l-2 border-alert pl-4">Exploring the fragile boundary between reality and the internal psyche.</p>
+            <p class="mb-6">
+                My work as a photographer is deeply rooted in the exploration of mental health, trauma, and the process of healing. I do not seek to create comfortable images. Instead, I use the camera as a tool for dissection—peeling back the layers of the human condition to reveal what lies beneath the surface.
+            </p>
+            <p class="mb-10">
+                Based in Houston, Texas, my practice spans fine art and documentary styles, often utilizing high-contrast black and white imagery to strip away distractions and focus on the raw emotional core of the subject.
+            </p>
+
+            <div id="cv" class="pt-10 border-t border-white/10">
+                <h4 class="text-white text-lg font-bold mb-6 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-alert inline-block rounded-full"></span> 
+                    C.V. / EXHIBITIONS
+                </h4>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <div class="text-xs text-gray-500">2023</div>
+                        <div class="md:col-span-3 text-white">"Shadows of the Mind" - Group Exhibition, Houston Center for Photography</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <div class="text-xs text-gray-500">2022</div>
+                        <div class="md:col-span-3 text-white">"Self Annihilation" - Solo Show, The Silos at Sawyer Yards</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <div class="text-xs text-gray-500">2021</div>
+                        <div class="md:col-span-3 text-white">Featured Artist, LensCulture Art Photography Awards</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <div class="text-xs text-gray-500">2020</div>
+                        <div class="md:col-span-3 text-white">BFA Photography, University of Houston</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-4 md:px-12 border-b border-ash bg-[#080808]">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl md:text-7xl font-display text-white mb-8 hover-glitch cursor-pointer">INITIATE CONTACT</h2>
+            <p class="font-mono text-gray-400 mb-12">Open for commissions, print sales, and exhibitions.</p>
+            
+            <a href="mailto:hello@mattrguerra.com" class="inline-block border border-white/20 px-12 py-4 text-sm font-mono tracking-widest hover:bg-white hover:text-black transition-all duration-300">
+                HELLO@MATTRGUERRA.COM
+            </a>
+
+            <div class="mt-20 flex justify-center gap-12">
+                <a href="#" class="text-gray-500 hover:text-white transition font-mono text-xs tracking-widest">INSTAGRAM</a>
+                <a href="#" class="text-gray-500 hover:text-white transition font-mono text-xs tracking-widest">TWITTER</a>
+                <a href="#" class="text-gray-500 hover:text-white transition font-mono text-xs tracking-widest">LINKEDIN</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-6 px-12 flex justify-between items-center text-[10px] uppercase tracking-widest text-gray-600 font-mono">
+        <div>&copy; 2024 Matthew Guerra</div>
+        <div>Houston, TX</div>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Slightly delayed trail for outline
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover Effect for Cursor
+        document.querySelectorAll('a, button, .project-item, textarea').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovered'));
+        });
+
+        // Project Reveal Logic
+        const projectItems = document.querySelectorAll('.project-item');
+
+        projectItems.forEach(item => {
+            const img = item.querySelector('.reveal-img');
+            
+            item.addEventListener('mousemove', (e) => {
+                img.style.left = e.clientX + 'px';
+                img.style.top = e.clientY + 'px';
+            });
+        });
+
+        // Marquee Animation
+        gsap.to(".animate-marquee", {
+            xPercent: -100,
+            repeat: -1,
+            duration: 20,
+            ease: "linear"
+        });
+
+        // Simple Fade In on Load
+        gsap.from("header h1", {
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power4.out",
+            delay: 0.2
+        });
+    </script>
+</body>
+</html>
+
+
